@@ -65,7 +65,8 @@ def load_model(checkpoint_path):
         sd = torch.load(checkpoint_path, map_location='cpu')
         incompat = model.load_state_dict(sd, strict=False)
         print(f"[load_state_dict] missing_keys={len(incompat.missing_keys)} unexpected_keys={len(incompat.unexpected_keys)}")
-        model = nn.DataParallel(model).cuda()
+        device = torch.device("cpu")
+        model = model.to(device)
         model.eval()
         return model
     except Exception as e:
@@ -73,10 +74,11 @@ def load_model(checkpoint_path):
         raise
 
 def main():
-    device='cuda'
+    device=torch.device("cpu")
     save_dir = ""
     # Load the model
-    checkpoint_path = join(save_dir, 'checkpoint.pth')# replace with your checkpoint path or the provided demo checkpoint (pipeline-only, not the paper-trained checkpoints)
+    #checkpoint_path = join(save_dir, 'checkpoint.pth')# replace with your checkpoint path or the provided demo checkpoint (pipeline-only, not the paper-trained checkpoints)
+    checkpoint_path = r"C:\Users\abida\Documents\shang_lab\HEX\hex\checkpoint.pth"
     model = load_model(checkpoint_path)
 
     # Prepare the dataset
